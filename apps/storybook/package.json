@@ -1,0 +1,22 @@
+{
+  "name": "@limbo-kit/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build"
+  },
+  "dependencies": {
+    "@limbo-kit/canvas": "workspace:*",
+    "@limbo-kit/core": "workspace:*",
+    "@limbo-kit/stage": "workspace:*"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^2.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.9",
+    "storybook-html-rsbuild": "^3.6.4"
+  }
+}

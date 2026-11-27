@@ -1,0 +1,36 @@
+{
+  "name": "@limbo-kit/canvas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./env": {
+      "types": "./dist/env/index.d.ts",
+      "import": "./dist/env/index.js"
+    },
+    "./chars": {
+      "types": "./dist/chars/index.d.ts",
+      "import": "./dist/chars/index.js"
+    },
+    "./props": {
+      "types": "./dist/props/index.d.ts",
+      "import": "./dist/props/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rslib build",
+    "dev": "rslib build --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@limbo-kit/core": "workspace:*"
+  }
+}

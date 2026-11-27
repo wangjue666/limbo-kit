@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "@rsbuild/core@2.3.5"
+  - "@rslib/core@1.1.0"
+  - rsbuild-plugin-dts@1.1.0
