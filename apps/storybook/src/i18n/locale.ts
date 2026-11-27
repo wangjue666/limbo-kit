@@ -128,6 +128,10 @@ export const MANAGER_DICT: ReadonlyArray<readonly [en: string, zh: string]> = [
 
   // Individual Story names
   ['History River & Dawn', '历史长河与暖晨'],
+  ['Tyndall Boat on Lake', '丁达尔湖面孤舟'],
+  ['Misty Sea & Cliff', '迷雾大海与悬崖'],
+  ['Terrain & Ridge Presets', '地形与远山预设'],
+  ['Tyndall Hanging Platform', '丁达尔悬空平台'],
   ['All Weather Playground', '全天气混合联调'],
   ['Rain & Thunderstorm', '暴雨与雷电'],
   ['Snow & Blizzard', '大雪与暴风雪'],
@@ -145,7 +149,10 @@ export const MANAGER_DICT: ReadonlyArray<readonly [en: string, zh: string]> = [
 
   // Controls categories
   ['Atmosphere', '大气光影'],
+  ['Tyndall Rays', '丁达尔体积光'],
+  ['Terrain Presets', '地形预设'],
   ['Terrain & Water', '地形与水面'],
+  ['Sea & Lake', '海洋与湖泊'],
   ['Precipitation', '雨雪降水'],
   ['Wind & Lightning', '刮风与闪电'],
   ['Earthquake', '地震特效'],
@@ -169,6 +176,25 @@ export const MANAGER_DICT: ReadonlyArray<readonly [en: string, zh: string]> = [
   ['Ground Grass (grass)', '地面草丛 (grass)'],
   ['Horizon Rim Light (rimLight)', '地平轮廓光 (rimLight)'],
   ['History River (showRiver)', '显示历史长河 (showRiver)'],
+  ['Tyndall Intensity (intensity)', '丁达尔光强 (intensity)'],
+  ['Tyndall Angle (angle)', '丁达尔角度 (angle)'],
+  ['Beam Spread (spread)', '光束张角 (spread)'],
+  ['Ray Count (rayCount)', '光柱层数 (rayCount)'],
+  ['Shadow Contrast (shadowContrast)', '暗部压差 (shadowContrast)'],
+  ['Terrain Preset (preset)', '地形预设 (preset)'],
+  ['Ridge Layers (ridgeLayers)', '远山层数 (ridgeLayers)'],
+  ['Water Mode (waterMode)', '水域模式 (waterMode)'],
+  ['Lake Ripples (ripples)', '湖面波纹 (ripples)'],
+  ['Sea Swell (swell)', '海浪起伏 (swell)'],
+  ['Plain (plain)', '荒原平地 (plain)'],
+  ['Hills (hills)', '连绵丘陵 (hills)'],
+  ['Cliff (cliff)', '海岸悬崖 (cliff)'],
+  ['Valley (valley)', '低洼山谷 (valley)'],
+  ['Slope Up (slopeUp)', '上坡 (slopeUp)'],
+  ['Slope Down (slopeDown)', '下坡 (slopeDown)'],
+  ['None (none)', '无水域 (none)'],
+  ['Lake (lake)', '静谧湖泊 (lake)'],
+  ['Sea (sea)', '起伏大海 (sea)'],
 
   // Controls fields: Weather
   ['Rain Intensity (rain)', '降雨强度 (rain)'],

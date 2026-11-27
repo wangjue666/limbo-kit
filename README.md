@@ -74,8 +74,9 @@ import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-
 ### 2. `limbo-kit/env`
 
 - `drawLimboAtmosphere(ctx, t, { warm, fog, shafts, rain, brightness, treeShift, trees, backlight, fgSilhouette, coolCyan })`
-- `drawLimboTerrain(ctx, yAt, t, { x0, x1, bottom, grass, step, seed, rimLight })`
-- `drawHistoryRiver(ctx, yBase, t, alpha)`
+- **丁达尔体积光**：`drawTyndallRays(ctx, t, { originX, originY, angle, spread, rayCount, intensity, softness, warm, shadowContrast, surfaceY, surfaceGlow, dust })`（多层羽化斜射光柱 + 暗部衬托 + 水面/地面反射辉光）
+- **地形与远山**：`drawLimboTerrain(ctx, yAt, t, { x0, x1, bottom, grass, step, seed, rimLight })`、`createTerrainProfile(preset, { baseY, amp, edgeX, drop })`（`'plain' | 'hills' | 'cliff' | 'valley' | 'slopeUp' | 'slopeDown'`）、`drawLimboRidges(ctx, t, { baseY, layers, amp, warm, mist, parallaxX })`
+- **大海 / 湖泊 / 长河**：`drawLimboSea(ctx, t, { waterY, bottom, swell, chop, speed, warm, lightX, lightStrength })`（含波面查询 `seaWaveY` / `seaWaveSlope`）、`drawLimboLake(ctx, t, { waterY, bottom, ripples, warm, lightX, lightStrength, shoreMist, reeds })`、`drawHistoryRiver(ctx, yBase, t, alpha)`
 - `createDustField(count, seed, width)` / `drawDustField(ctx, motes, t, { warm, alpha })`
 - `createStaticGrainCanvas({ width, height, seed, opacity })`（只绘制一次）
 
@@ -107,7 +108,7 @@ import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-
 
 - **危机 / 压迫（hazards）**：`drawBearTrap`, `drawLimboBoulder`, `drawGiantBoulder`, `drawGear`, `drawSpiderLeg`, `drawObserverEyes`, `drawIronCage`, `drawIronGate`, `drawSpikeBarricade`, `drawTangledBrambles`, `drawShadowTendrils`, `drawHangingNoose`
 - **光源 / 希望（lights）**：`drawPorchLantern`, `drawLanternPost`, `drawHangingLantern`, `drawWishEmber`, `drawHealingBloom`
-- **器物 / 隐喻（objects）**：`drawCrate`, `drawStudyDesk`, `drawOpenBook`, `drawBalanceScale`, `drawBellTower`, `drawAbacus`, `drawLimboBed`, `drawToySilhouette`, `drawKnifeSilhouette`, `drawGoldPile`, `drawPlayingCard`, `drawNeedleSyringe`, `drawDosageVial`, `drawStimulantIcon`
+- **器物 / 隐喻（objects）**：`drawCrate`, `drawStudyDesk`, `drawOpenBook`, `drawBalanceScale`, `drawBellTower`, `drawAbacus`, `drawLimboBed`, `drawLimboBoat`, `drawToySilhouette`, `drawKnifeSilhouette`, `drawGoldPile`, `drawPlayingCard`, `drawNeedleSyringe`, `drawDosageVial`, `drawStimulantIcon`
 - **特效（fx）**：`drawBladeSlash`, `drawCodeRings`
 
 ### 6. `limbo-kit/stage`

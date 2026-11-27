@@ -648,3 +648,124 @@ export function drawStimulantIcon(
   }
   ctx.restore();
 }
+
+export interface BoatOptions {
+  /** Uniform scale multiplier. Default 1. */
+  scale?: number;
+  /** Roll/pitch angle in radians (e.g. from `seaWaveSlope`). Default 0. */
+  tilt?: number;
+  /** Render wooden mast pole. Default true. */
+  mast?: boolean;
+  /** Render curved forestay rigging line from mast to bow. Default true. */
+  rigging?: boolean;
+  /** Render trailing stern tether/oar silhouette. Default true. */
+  anchorCord?: boolean;
+  /** Soft hull water-reflection opacity in [0, 1]. Default 0.45. */
+  reflection?: number;
+  /** Subtle silhouette rim highlight in [0, 1]. Default 0.18. */
+  outlineGlow?: number;
+  alpha?: number;
+}
+
+/**
+ * Draws the classic Limbo wooden boat silhouette with upturned bow, notched stern,
+ * slender mast & rigging, optional trailing stern line, and soft water reflection.
+ * `(x, y)` anchors at the waterline center.
+ */
+export function drawLimboBoat(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  {
+    scale = 1,
+    tilt = 0,
+    mast = true,
+    rigging = true,
+    anchorCord = true,
+    reflection = 0.45,
+    outlineGlow = 0.18,
+    alpha = 1,
+  }: BoatOptions = {},
+): void {
+  if (alpha <= 0.005) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(tilt);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= clamp(alpha);
+
+  // Soft darkened water reflection beneath hull
+  if (reflection > 0.02) {
+    ctx.save();
+    const rg = ctx.createLinearGradient(0, 0, 0, 34);
+    rg.addColorStop(0, `rgba(4,5,8,${(0.46 * clamp(reflection)).toFixed(3)})`);
+    rg.addColorStop(1, 'rgba(4,5,8,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.moveTo(-112, 2);
+    ctx.quadraticCurveTo(0, 42, 108, 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Slender wooden mast & taut forestay rigging
+  if (mast) {
+    ctx.fillStyle = '#050608';
+    ctx.strokeStyle = '#050608';
+    ctx.beginPath();
+    ctx.moveTo(-26, -12);
+    ctx.lineTo(-22.5, -182);
+    ctx.lineTo(-19.5, -182);
+    ctx.lineTo(-17, -12);
+    ctx.closePath();
+    ctx.fill();
+
+    if (rigging) {
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-21, -152);
+      ctx.quadraticCurveTo(-56, -72, -104, -22);
+      ctx.stroke();
+    }
+  }
+
+  // Trailing stern cord / small rudder float
+  if (anchorCord) {
+    ctx.strokeStyle = '#050608';
+    ctx.fillStyle = '#050608';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(106, -14);
+    ctx.quadraticCurveTo(116, -2, 122, 8);
+    ctx.moveTo(104, -12);
+    ctx.lineTo(114, 9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(118, 9.5, 8.5, 2.8, 0.08, 0, TAU);
+    ctx.fill();
+  }
+
+  // Sleek curved Limbo boat hull with upturned bow (left) and notched stern (right)
+  ctx.fillStyle = '#050608';
+  ctx.beginPath();
+  ctx.moveTo(-124, -27);
+  ctx.lineTo(-116, -29);
+  ctx.lineTo(-112, -21);
+  ctx.quadraticCurveTo(-18, -16, 86, -20);
+  ctx.lineTo(90, -29);
+  ctx.lineTo(112, -29);
+  ctx.quadraticCurveTo(108, -2, 92, 6);
+  ctx.quadraticCurveTo(0, 14, -98, 4);
+  ctx.quadraticCurveTo(-116, -6, -124, -27);
+  ctx.closePath();
+  ctx.fill();
+
+  if (outlineGlow > 0.01) {
+    ctx.strokeStyle = cool(0.45 * outlineGlow);
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}

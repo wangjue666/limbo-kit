@@ -1,6 +1,7 @@
 import { clamp, cool, lerp, softGlow, TAU } from '@limbo-kit/core';
 import {
   drawBackAttachment,
+  drawHandAmbientGlow,
   drawHandAttachment,
   drawHeadAttachment,
   inferArmPoseForHand,
@@ -16,6 +17,7 @@ import {
   drawIkLegs,
   drawRigArms,
   drawRigEyes,
+  estimateFrontHandAnchor,
   type RigProportions,
 } from './rig.js';
 
@@ -112,8 +114,16 @@ export function drawLimboTeenBoy(
   ctx.globalAlpha *= clamp(alpha);
 
   const rig = computeRig(TEEN_BOY_PROPS, effectiveOpts);
+  const arm = resolveTeenBoyArmPose(effectiveOpts, handSpec?.type);
   drawGroundShadow(ctx, rig, shadow, jump);
 
+  if (handSpec) {
+    drawHandAmbientGlow(
+      ctx,
+      handSpec,
+      estimateFrontHandAnchor(rig, effectiveOpts, arm.pose, arm.amount),
+    );
+  }
   if (backSpec) drawBackAttachment(ctx, backSpec, rig, breathT);
   if (onBack) onBack(ctx, rig.back, rig);
 
@@ -189,7 +199,6 @@ export function drawLimboTeenBoy(
   ctx.stroke();
 
   // Arms & hand attachments
-  const arm = resolveTeenBoyArmPose(effectiveOpts, handSpec?.type);
   const { handFront, handBack } = drawRigArms(ctx, rig, effectiveOpts, arm.pose, arm.amount);
 
   if (handSpec) drawHandAttachment(ctx, handSpec, handFront);

@@ -337,6 +337,50 @@ export function drawIkLegs(
   }
 }
 
+export function estimateFrontHandAnchor(
+  rig: ComputedRig,
+  opts: BaseCharOptions,
+  resolvedPose: ArmPose,
+  poseAmount = 1,
+): Point2D {
+  const { phase = 0, push = 0 } = opts;
+  const { shoulder, hip, head, bodyLean, w, props } = rig;
+  const shX = shoulder.x;
+  const shY = shoulder.y;
+  const p = clamp(poseAmount);
+
+  switch (resolvedPose) {
+    case 'push':
+      return { x: lerp(shX + 15, 33, smooth(ramp(Math.max(push, p), 0.2, 0.6))), y: shY + 9 };
+    case 'crouch':
+      return { x: hip.x + 12, y: hip.y + 4 };
+    case 'jump':
+      return { x: shX + 28, y: shY - 9 };
+    case 'untie':
+      return { x: shX + 13, y: lerp(shY + 8, head.y - 14, p) + 2 };
+    case 'openHands':
+      return { x: lerp(shX + 8, shX + 22, p), y: lerp(shY + 14, shY + 8.2, p) };
+    case 'reach':
+      return { x: lerp(shX + 12, shX + 27, p), y: lerp(shY + 12, shY + 3, p) };
+    case 'holdUp':
+      return { x: shX + 18, y: shY - 12 };
+    case 'holdLow':
+      return { x: shX + 16, y: shY + 16 };
+    case 'holdFront':
+      return { x: shX + 21, y: shY + 4 };
+    default: {
+      const a = -w * Math.sin(phase) * 0.44 + bodyLean * 0.38;
+      const elbowBend = Math.max(0.08, a * 0.35 + 0.14);
+      const ex = shX + Math.sin(a) * props.armUpperLen;
+      const ey = shY + 4 + Math.cos(a) * props.armUpperLen;
+      return {
+        x: ex + Math.sin(a + elbowBend) * props.armLowerLen,
+        y: ey + Math.cos(a + elbowBend) * props.armLowerLen,
+      };
+    }
+  }
+}
+
 export function drawRigArms(
   ctx: CanvasRenderingContext2D,
   rig: ComputedRig,
@@ -553,12 +597,14 @@ export interface EyeLayout {
   ey: number;
   rx: number;
   ry: number;
+  glowRadius?: number;
+  glowAlpha?: number;
 }
 
 export function drawRigEyes(
   ctx: CanvasRenderingContext2D,
   opts: BaseCharOptions,
-  { ex1, ex2, ey, rx, ry }: EyeLayout,
+  { ex1, ex2, ey, rx, ry, glowRadius = 16, glowAlpha = 0.44 }: EyeLayout,
 ): void {
   const { eyeSmile = 0, eyeWide = 0, eyeBlink = 0, eyeDim = 0, eyeBeam = 0, eyeAngry = 0 } = opts;
 
@@ -582,8 +628,8 @@ export function drawRigEyes(
     ctx,
     (ex1 + ex2) * 0.5,
     ey,
-    16 * eyeScale,
-    0.44 * eyeLum,
+    glowRadius * eyeScale,
+    glowAlpha * eyeLum,
     eyeAngry > 0.4 ? '235,120,95' : '255,255,255',
   );
 

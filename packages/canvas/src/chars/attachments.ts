@@ -37,6 +37,46 @@ export function inferArmPoseForHand(type: HandAttachmentType): ArmPose {
   return 'holdFront';
 }
 
+/**
+ * Draws the wide atmospheric halo behind the character silhouette so hand lights
+ * illuminate the background mist without washing out the character's jet-black body.
+ */
+export function drawHandAmbientGlow(
+  ctx: CanvasRenderingContext2D,
+  spec: NormalizedAttachment<HandAttachmentType>,
+  anchor: Point2D,
+): void {
+  const p = clamp(spec.strength);
+  const a = clamp(spec.alpha);
+  if (p <= 0.02 || a <= 0.005) return;
+
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.translate(anchor.x, anchor.y);
+
+  switch (spec.type) {
+    case 'orb':
+      softGlow(ctx, 1, -2, 42 * p, 0.44 * p, '246,214,162');
+      break;
+    case 'torch':
+      softGlow(ctx, 0, -18, 64 * p, 0.56 * p, '246,214,162');
+      break;
+    case 'gold':
+      softGlow(ctx, 4, 2, 24 * p, 0.28 * p, '224,182,124');
+      break;
+    case 'lanternBook':
+      softGlow(ctx, 0, 11, 46 * p, 0.48 * p, '246,214,162');
+      break;
+    case 'satchel':
+      softGlow(ctx, 0, 6, 36 * p, 0.45 * p, '246,214,162');
+      break;
+    default:
+      break;
+  }
+
+  ctx.restore();
+}
+
 export function drawHandAttachment(
   ctx: CanvasRenderingContext2D,
   spec: NormalizedAttachment<HandAttachmentType>,
@@ -52,14 +92,14 @@ export function drawHandAttachment(
 
   switch (spec.type) {
     case 'orb': {
-      softGlow(ctx, 1, -2, 46 * p, 0.65 * p, '246,214,162');
+      softGlow(ctx, 1, -2, 13 * p, 0.48 * p, '246,214,162');
       ctx.fillStyle = amberB(0.95 * p);
       ctx.beginPath();
-      ctx.arc(1, -2, 6.5 * p, 0, TAU);
+      ctx.arc(1, -2, 5.8 * p, 0, TAU);
       ctx.fill();
       ctx.fillStyle = '#fff9ec';
       ctx.beginPath();
-      ctx.arc(1, -2, 3.0 * p, 0, TAU);
+      ctx.arc(1, -2, 2.6 * p, 0, TAU);
       ctx.fill();
       break;
     }
@@ -70,10 +110,10 @@ export function drawHandAttachment(
       ctx.moveTo(0, 14);
       ctx.lineTo(0, -14);
       ctx.stroke();
-      softGlow(ctx, 0, -18, 62 * p, 0.72 * p, '246,214,162');
+      softGlow(ctx, 0, -18, 16 * p, 0.65 * p, '246,214,162');
       ctx.fillStyle = '#fff9ec';
       ctx.beginPath();
-      ctx.arc(0, -18, 4.5, 0, TAU);
+      ctx.arc(0, -18, 4.2, 0, TAU);
       ctx.fill();
       break;
     }
@@ -94,7 +134,7 @@ export function drawHandAttachment(
       break;
     }
     case 'gold': {
-      softGlow(ctx, 4, 2, 22 * p, 0.35 * p, '224,182,124');
+      softGlow(ctx, 4, 2, 11 * p, 0.28 * p, '224,182,124');
       ctx.fillStyle = amberB(0.88 * p);
       ctx.beginPath();
       ctx.ellipse(3, 2, 6.5, 4.5, 0.2, 0, TAU);
@@ -102,7 +142,7 @@ export function drawHandAttachment(
       break;
     }
     case 'lanternBook': {
-      softGlow(ctx, 0, 11, 48 * p, 0.6 * p, '246,214,162');
+      softGlow(ctx, 0, 11, 16 * p, 0.45 * p, '246,214,162');
       ctx.fillStyle = amberB(0.95 * p);
       ctx.strokeStyle = '#050608';
       ctx.lineWidth = 1.6;
@@ -113,7 +153,7 @@ export function drawHandAttachment(
       break;
     }
     case 'satchel': {
-      softGlow(ctx, 0, 6, 36 * p, 0.62 * p, '246,214,162');
+      softGlow(ctx, 0, 6, 14 * p, 0.42 * p, '246,214,162');
       ctx.fillStyle = amberB(0.95 * p);
       ctx.strokeStyle = '#050608';
       ctx.lineWidth = 1.5;
@@ -158,7 +198,7 @@ export function drawHeadAttachment(
   switch (spec.type) {
     case 'crown': {
       ctx.save();
-      ctx.translate(0, -headR * 0.96);
+      ctx.translate(0, -headR * 1.05);
       ctx.rotate(-0.08);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';

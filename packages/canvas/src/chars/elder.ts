@@ -1,6 +1,7 @@
 import { clamp, cool, lerp, softGlow, TAU } from '@limbo-kit/core';
 import {
   drawBackAttachment,
+  drawHandAmbientGlow,
   drawHandAttachment,
   drawHeadAttachment,
   inferArmPoseForHand,
@@ -16,6 +17,7 @@ import {
   drawIkLegs,
   drawRigArms,
   drawRigEyes,
+  estimateFrontHandAnchor,
   type RigProportions,
 } from './rig.js';
 
@@ -113,8 +115,16 @@ export function drawLimboElder(
   ctx.globalAlpha *= clamp(alpha);
 
   const rig = computeRig(ELDER_PROPS, mergedOpts);
+  const arm = resolveElderArmPose(mergedOpts, handSpec?.type);
   drawGroundShadow(ctx, rig, shadow, jump);
 
+  if (handSpec) {
+    drawHandAmbientGlow(
+      ctx,
+      handSpec,
+      estimateFrontHandAnchor(rig, mergedOpts, arm.pose, arm.amount),
+    );
+  }
   if (backSpec) drawBackAttachment(ctx, backSpec, rig, breathT);
   if (onBack) onBack(ctx, rig.back, rig);
 
@@ -144,7 +154,6 @@ export function drawLimboElder(
   }
 
   // Arms
-  const arm = resolveElderArmPose(mergedOpts, handSpec?.type);
   const { handFront, handBack } = drawRigArms(ctx, rig, mergedOpts, arm.pose, arm.amount);
 
   if (handSpec) drawHandAttachment(ctx, handSpec, handFront);
