@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@microsoft/api-extractor": "^7.60.1",
     "@rslib/core": "^1.1.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

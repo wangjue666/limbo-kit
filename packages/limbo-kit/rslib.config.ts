@@ -5,13 +5,27 @@ export default defineConfig({
     {
       format: 'esm',
       syntax: 'es2022',
-      bundle: false,
-      dts: true,
+      bundle: true,
+      autoExternal: false,
+      dts: {
+        bundle: {
+          bundledPackages: ['@limbo-kit/core', '@limbo-kit/canvas', '@limbo-kit/stage'],
+        },
+      },
+      output: {
+        minify: false,
+      },
     },
   ],
   source: {
     entry: {
-      index: ['./src/**'],
+      index: './src/index.ts',
+      core: './src/core.ts',
+      env: './src/env.ts',
+      weather: './src/weather.ts',
+      chars: './src/chars.ts',
+      props: './src/props.ts',
+      stage: './src/stage.ts',
     },
   },
 });

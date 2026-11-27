@@ -1,9 +1,25 @@
 {
   "name": "limbo-kit",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
+  "description": "Limbo-style silhouette Canvas2D assets, weather/environment systems, IK characters, props, and MotionHarness 5-layer stage.",
+  "license": "MIT",
+  "keywords": [
+    "limbo",
+    "canvas",
+    "canvas2d",
+    "silhouette",
+    "animation",
+    "weather",
+    "stage"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
+  "bin": {
+    "limbo-kit": "./bin/limbo-kit.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,6 +33,10 @@
       "types": "./dist/env.d.ts",
       "import": "./dist/env.js"
     },
+    "./weather": {
+      "types": "./dist/weather.d.ts",
+      "import": "./dist/weather.js"
+    },
     "./chars": {
       "types": "./dist/chars.d.ts",
       "import": "./dist/chars.js"
@@ -28,21 +48,20 @@
     "./stage": {
       "types": "./dist/stage.d.ts",
       "import": "./dist/stage.js"
-    },
-    "./weather": {
-      "types": "./dist/weather.d.ts",
-      "import": "./dist/weather.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "bin",
+    "skills",
+    "README.md"
   ],
   "scripts": {
     "build": "rslib build",
     "dev": "rslib build --watch",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
+  "devDependencies": {
     "@limbo-kit/canvas": "workspace:*",
     "@limbo-kit/core": "workspace:*",
     "@limbo-kit/stage": "workspace:*"

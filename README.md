@@ -38,6 +38,8 @@ pnpm build:storybook  # 构建静态 Storybook 产物
 
 先在 `limbo-kit` 根目录执行 `pnpm build`，然后在对应视频目录的 `video/` 下引入聚合包（无需改动历史视频）：
 
+> `packages/limbo-kit` 已配置为**零运行时外部依赖的自包含构建**（内含 `@limbo-kit/core`、`@limbo-kit/canvas`、`@limbo-kit/stage`）。发布 npm 时只需发布 `packages/limbo-kit` 这一个包，三个内部 `@limbo-kit/*` 包保持 `"private": true` 即可；外部工程通过 `file:` 本地路径引入也不会出现 `workspace:*` 依赖解析错误。
+
 ```sh
 pnpm add file:../../../limbo-kit/packages/limbo-kit --ignore-workspace
 ```
@@ -57,6 +59,22 @@ import {
 } from 'limbo-kit/weather';
 import { drawLimboBoy, drawLimboGirl, drawLimboElder } from 'limbo-kit/chars';
 import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-kit/props';
+```
+
+---
+
+## AI Agent Skill
+
+本仓库内置并随 `limbo-kit` npm 包一同分发标准 Agent Skill（包含 1920×1080 分层绘制顺序、防滑步 IK、`createLimboStage` 最小骨架及全量资产速查）：
+
+- 仓库工作区自动发现：[`.agents/skills/limbo-kit/SKILL.md`](./.agents/skills/limbo-kit/SKILL.md)（含 [`references/assets.md`](./.agents/skills/limbo-kit/references/assets.md)）
+- 随 `limbo-kit` 包打包分发：[`packages/limbo-kit/skills/limbo-kit/SKILL.md`](./packages/limbo-kit/skills/limbo-kit/SKILL.md)（已列入 [`packages/limbo-kit/package.json`](./packages/limbo-kit/package.json) 的 `files`）
+- 外部工程安装后一键写入 Skill（零依赖 CLI，[`bin/limbo-kit.mjs`](./packages/limbo-kit/bin/limbo-kit.mjs)）：
+
+```sh
+npx limbo-kit init-skill           # 安装到当前工程 .agents/skills/limbo-kit
+npx limbo-kit init-skill --global  # 安装到 ~/.gemini/config/skills/limbo-kit
+npx limbo-kit init-skill --dir custom/path/limbo-kit --force
 ```
 
 ---
