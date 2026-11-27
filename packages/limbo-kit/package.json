@@ -1,6 +1,6 @@
 {
   "name": "limbo-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Limbo-style silhouette Canvas2D assets, weather/environment systems, IK characters, props, and MotionHarness 5-layer stage.",
   "license": "MIT",
   "keywords": [

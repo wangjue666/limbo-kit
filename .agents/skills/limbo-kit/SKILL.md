@@ -1,12 +1,6 @@
 ---
-
 name: limbo-kit
-description: >-
-Guides AI agents when first installing or authoring Limbo-style silhouette Canvas2D
-scenes, character animations, weather, Tyndall volumetric light rays, terrain/water
-presets, and 5-layer MotionHarness stages using the `limbo-kit` package. Use whenever
-a project imports `limbo-kit` (or `limbo-kit/core`, `limbo-kit/env`, `limbo-kit/weather`,
-`limbo-kit/chars`, `limbo-kit/props`, `limbo-kit/stage`).
+description: "Guides AI agents when first installing or authoring Limbo-style silhouette Canvas2D scenes, character animations, weather, Tyndall volumetric light rays, terrain/water presets, and 5-layer MotionHarness stages using the limbo-kit package. Use whenever a project imports limbo-kit (or limbo-kit/core, limbo-kit/env, limbo-kit/weather, limbo-kit/chars, limbo-kit/props, limbo-kit/stage)."
 ---
 
 # limbo-kit Quickstart & Conventions
