@@ -17,6 +17,7 @@ const config: StorybookConfig = {
           '@limbo-kit/canvas/env$': path.join(rootDir, 'packages/canvas/src/env/index.ts'),
           '@limbo-kit/canvas/chars$': path.join(rootDir, 'packages/canvas/src/chars/index.ts'),
           '@limbo-kit/canvas/props$': path.join(rootDir, 'packages/canvas/src/props/index.ts'),
+          '@limbo-kit/canvas/weather$': path.join(rootDir, 'packages/canvas/src/weather/index.ts'),
           '@limbo-kit/canvas$': path.join(rootDir, 'packages/canvas/src/index.ts'),
           '@limbo-kit/stage$': path.join(rootDir, 'packages/stage/src/index.ts'),
         },

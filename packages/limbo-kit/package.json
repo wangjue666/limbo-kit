@@ -28,6 +28,10 @@
     "./stage": {
       "types": "./dist/stage.d.ts",
       "import": "./dist/stage.js"
+    },
+    "./weather": {
+      "types": "./dist/weather.d.ts",
+      "import": "./dist/weather.js"
     }
   },
   "files": [

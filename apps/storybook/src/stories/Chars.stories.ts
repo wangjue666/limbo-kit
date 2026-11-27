@@ -176,6 +176,10 @@ export const InteractiveCharacter: Story = {
 };
 
 export const CastLineup: Story = {
+  args: {
+    character: 'boy',
+  },
+
   render: () => {
     const yAt = (): number => 690;
     return createCanvasPreview({

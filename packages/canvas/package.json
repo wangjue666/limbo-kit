@@ -20,6 +20,10 @@
     "./props": {
       "types": "./dist/props/index.d.ts",
       "import": "./dist/props/index.js"
+    },
+    "./weather": {
+      "types": "./dist/weather/index.d.ts",
+      "import": "./dist/weather/index.js"
     }
   },
   "files": [

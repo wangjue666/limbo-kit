@@ -8,13 +8,13 @@
 
 ## Monorepo 结构
 
-| 目录                 | 包名                   | 职责                                                                                |
-| :------------------- | :--------------------- | :---------------------------------------------------------------------------------- |
-| `packages/core`      | `@limbo-kit/core`      | 纯 TS 数学、缓动、种子随机、色板、IK 运动学与时间轴工具（零 DOM 依赖）              |
-| `packages/canvas`    | `@limbo-kit/canvas`    | 框架无关 Canvas2D 绘制：环境 `env`、角色与挂件 `chars`、积木道具 `props`            |
-| `packages/stage`     | `@limbo-kit/stage`     | MotionHarness 5 层舞台壳、字幕断句揭示、安全区标签与结尾卡片                        |
-| `packages/limbo-kit` | `limbo-kit`            | 对外统一聚合包，提供 `.`、`./core`、`./env`、`./chars`、`./props`、`./stage` 子路径 |
-| `apps/storybook`     | `@limbo-kit/storybook` | 基于 `storybook-html-rsbuild` 的交互式资产预览与实时调参工作台                      |
+| 目录                 | 包名                   | 职责                                                                                             |
+| :------------------- | :--------------------- | :----------------------------------------------------------------------------------------------- |
+| `packages/core`      | `@limbo-kit/core`      | 纯 TS 数学、缓动、种子随机、色板、IK 运动学与时间轴工具（零 DOM 依赖）                           |
+| `packages/canvas`    | `@limbo-kit/canvas`    | 框架无关 Canvas2D 绘制：环境 `env`、天气 `weather`、角色与挂件 `chars`、积木道具 `props`         |
+| `packages/stage`     | `@limbo-kit/stage`     | MotionHarness 5 层舞台壳、字幕断句揭示、安全区标签与结尾卡片                                     |
+| `packages/limbo-kit` | `limbo-kit`            | 对外统一聚合包，提供 `.`、`./core`、`./env`、`./weather`、`./chars`、`./props`、`./stage` 子路径 |
+| `apps/storybook`     | `@limbo-kit/storybook` | 基于 `storybook-html-rsbuild` 的交互式资产预览与实时调参工作台                                   |
 
 ---
 
@@ -48,6 +48,13 @@ pnpm add file:../../../limbo-kit/packages/limbo-kit --ignore-workspace
 import { createLimboStage } from 'limbo-kit/stage';
 import { motionProps, runSpan, smooth, ramp, lerp } from 'limbo-kit/core';
 import { drawLimboAtmosphere, drawLimboTerrain, drawHistoryRiver } from 'limbo-kit/env';
+import {
+  drawRain,
+  drawSnow,
+  drawLightning,
+  drawWind,
+  withEarthquakeShake,
+} from 'limbo-kit/weather';
 import { drawLimboBoy, drawLimboGirl, drawLimboElder } from 'limbo-kit/chars';
 import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-kit/props';
 ```
@@ -72,7 +79,16 @@ import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-
 - `createDustField(count, seed, width)` / `drawDustField(ctx, motes, t, { warm, alpha })`
 - `createStaticGrainCanvas({ width, height, seed, opacity })`（只绘制一次）
 
-### 3. `limbo-kit/chars`
+### 3. `limbo-kit/weather`
+
+- **下雨**：`drawRain(ctx, t, { intensity, wind, density, splash, yAt, groundY })`（多景深斜雨线 + 地面涟漪水花）
+- **下雪**：`drawSnow(ctx, t, { intensity, wind, blizzard, density })` + `drawSnowGroundRim(ctx, yAt, { snowCover })`（支持柔雪无缝渐变至暴风雪条纹与风切雪带）
+- **刮风**：`drawWind(ctx, t, { strength, direction, gusts, leaves })` + `windSway(t, x, strength, direction)`（半透明弧形风带 + 翻滚落叶剪影）
+- **闪电**：`drawLightning(ctx, t, { flash, interval, intensity, x, branches, skyFlash })` + `lightningFlashAt(t, interval)`（确定性双闪节奏、分叉电弧与全天逆光闪耀）
+- **地震**：`withEarthquakeShake(ctx, t, opts, drawFn)`、`computeEarthquakeOffset(t, opts)`、`drawEarthquakeDebris(ctx, t, { intensity, yAt })`、`drawGroundCracks(ctx, x, y, progress)`（震屏偏移 + 滚落碎石 + 扬尘 + 地面裂隙）
+- **组合入口**：`drawWeather(ctx, t, { rain, snow, wind, lightning, quakeDebris, yAt, groundY })`
+
+### 4. `limbo-kit/chars`
 
 - `drawLimboBoy(ctx, x, y, s, opts)`
 - `drawLimboGirl(ctx, x, y, s, opts)`（已接入共享防滑步 IK 步态）
@@ -85,14 +101,14 @@ import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-
   - `backAura`: `'cloak' | 'enemyAura' | 'shadowDemon'` 或 `{ type, strength, alpha }`
   - 自定义回调：`onHand(ctx, anchor, rig)`、`onHead(ctx, anchor, rig)`、`onBack(ctx, anchor, rig)`
 
-### 4. `limbo-kit/props`
+### 5. `limbo-kit/props`
 
 - **危机 / 压迫（hazards）**：`drawBearTrap`, `drawLimboBoulder`, `drawGiantBoulder`, `drawGear`, `drawSpiderLeg`, `drawObserverEyes`, `drawIronCage`, `drawIronGate`, `drawSpikeBarricade`, `drawTangledBrambles`, `drawShadowTendrils`, `drawHangingNoose`
 - **光源 / 希望（lights）**：`drawPorchLantern`, `drawLanternPost`, `drawHangingLantern`, `drawWishEmber`, `drawHealingBloom`
 - **器物 / 隐喻（objects）**：`drawCrate`, `drawStudyDesk`, `drawOpenBook`, `drawBalanceScale`, `drawBellTower`, `drawAbacus`, `drawLimboBed`, `drawToySilhouette`, `drawKnifeSilhouette`, `drawGoldPile`, `drawPlayingCard`, `drawNeedleSyringe`, `drawDosageVial`, `drawStimulantIcon`
 - **特效（fx）**：`drawBladeSlash`, `drawCodeRings`
 
-### 5. `limbo-kit/stage`
+### 6. `limbo-kit/stage`
 
 - `createLimboStage({ root, width, height, pixelRatio, timeline, lines, source, logoUrl, chapterTitles, labels, clampLabelSafeZone, warmthAt, buildArts })`
 - 单件按需组合：`createStageCss`, `PUNCT`, `tokenizeSubtitle`, `makeLine`, `reveal`, `createSubtitleLayer`, `createLabelManager`, `createChapterHud`, `createEndCard`
