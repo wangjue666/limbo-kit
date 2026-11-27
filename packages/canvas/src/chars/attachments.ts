@@ -68,7 +68,7 @@ export function drawHandAmbientGlow(
       softGlow(ctx, 0, 11, 46 * p, 0.48 * p, '246,214,162');
       break;
     case 'satchel':
-      softGlow(ctx, 0, 6, 36 * p, 0.45 * p, '246,214,162');
+      softGlow(ctx, 0, 10, 34 * p, 0.36 * p, '246,214,162');
       break;
     default:
       break;
@@ -153,14 +153,32 @@ export function drawHandAttachment(
       break;
     }
     case 'satchel': {
-      softGlow(ctx, 0, 6, 14 * p, 0.42 * p, '246,214,162');
-      ctx.fillStyle = amberB(0.95 * p);
+      softGlow(ctx, 0, 10, 15 * p, 0.36 * p, '246,214,162');
+      // Curved briefcase handle
       ctx.strokeStyle = '#050608';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.arc(0, 7, 7, 0, TAU);
+      ctx.moveTo(-3.8, 4.6);
+      ctx.quadraticCurveTo(0, -1.2, 3.8, 4.6);
+      ctx.stroke();
+      // Structured vintage briefcase body
+      ctx.fillStyle = '#0b0c10';
+      ctx.strokeStyle = amber(0.65 * p);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.roundRect(-8.5, 4.2, 17, 12.2, 2.2);
       ctx.fill();
       ctx.stroke();
+      // Top flap seam
+      ctx.beginPath();
+      ctx.moveTo(-8.2, 8.2);
+      ctx.quadraticCurveTo(0, 9.6, 8.2, 8.2);
+      ctx.stroke();
+      // Warm brass clasp
+      ctx.fillStyle = amberB(0.95 * p);
+      ctx.beginPath();
+      ctx.roundRect(-1.8, 8.3, 3.6, 2.6, 0.7);
+      ctx.fill();
       break;
     }
     case 'chefPan': {

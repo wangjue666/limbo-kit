@@ -6,6 +6,8 @@ import {
   drawLimboGirl,
   drawLimboTeenBoy,
   drawLimboTeenGirl,
+  type ElderHairStyle,
+  type GirlHairStyle,
   type HandAttachmentType,
   type HeadAttachmentType,
   type TeenGirlHairStyle,
@@ -29,10 +31,16 @@ interface CharArgs {
   push: number;
   jump: number;
   tired: number;
+  girlHairStyle: GirlHairStyle;
+  headscarf: number;
   hoodie: number;
   backpack: number;
   hairStyle: TeenGirlHairStyle;
   scarf: number;
+  elderHairStyle: ElderHairStyle;
+  beard: number;
+  coatCollar: number;
+  cane: number;
   eyeSmile: number;
   eyeWide: number;
   eyeBlink: number;
@@ -122,6 +130,24 @@ const meta: Meta<CharArgs> = {
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
       table: { category: '角色与外观' },
     },
+    girlHairStyle: {
+      name: '发型 [小女孩] (girlHairStyle)',
+      control: {
+        type: 'select',
+        labels: {
+          ponytail: '单马尾 (ponytail)',
+          twintails: '双马尾 (twintails)',
+          bob: '现代波波头 (bob)',
+        },
+      },
+      options: ['ponytail', 'twintails', 'bob'],
+      table: { category: '角色与外观' },
+    },
+    headscarf: {
+      name: '头巾 [小女孩] (headscarf)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '角色与外观' },
+    },
     hoodie: {
       name: '连帽领 [大男孩] (hoodie)',
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
@@ -143,6 +169,34 @@ const meta: Meta<CharArgs> = {
     },
     scarf: {
       name: '围巾 [大女孩] (scarf)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '角色与外观' },
+    },
+    elderHairStyle: {
+      name: '发型 [长辈] (elderHairStyle)',
+      control: {
+        type: 'select',
+        labels: {
+          short: '沉稳短发 (short)',
+          swept: '沧桑背头 (swept)',
+          hat: '经典礼帽 (hat)',
+        },
+      },
+      options: ['short', 'swept', 'hat'],
+      table: { category: '角色与外观' },
+    },
+    beard: {
+      name: '胡须 [长辈] (beard)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '角色与外观' },
+    },
+    coatCollar: {
+      name: '风衣立领 [长辈] (coatCollar)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '角色与外观' },
+    },
+    cane: {
+      name: '拐杖 [长辈] (cane)',
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
       table: { category: '角色与外观' },
     },
@@ -284,10 +338,16 @@ const meta: Meta<CharArgs> = {
     push: 0,
     jump: 0,
     tired: 0,
+    girlHairStyle: 'ponytail',
+    headscarf: 0,
     hoodie: 1,
     backpack: 0,
     hairStyle: 'long',
     scarf: 0,
+    elderHairStyle: 'short',
+    beard: 0,
+    coatCollar: 1,
+    cane: 0,
     eyeSmile: 0,
     eyeWide: 0,
     eyeBlink: 0,
@@ -354,7 +414,11 @@ export const InteractiveCharacter: Story = {
         };
 
         if (args.character === 'girl') {
-          drawLimboGirl(ctx, m.x, m.y, scale, common);
+          drawLimboGirl(ctx, m.x, m.y, scale, {
+            ...common,
+            hairStyle: args.girlHairStyle,
+            headscarf: args.headscarf,
+          });
         } else if (args.character === 'teenBoy') {
           drawLimboTeenBoy(ctx, m.x, m.y, scale, {
             ...common,
@@ -368,13 +432,32 @@ export const InteractiveCharacter: Story = {
             scarf: args.scarf,
           });
         } else if (args.character === 'elder') {
-          drawLimboElder(ctx, m.x, m.y, scale, { ...common, tired: args.tired });
+          drawLimboElder(ctx, m.x, m.y, scale, {
+            ...common,
+            tired: args.tired,
+            hairStyle: args.elderHairStyle,
+            beard: args.beard,
+            coatCollar: args.coatCollar,
+            cane: args.cane,
+          });
         } else {
           drawLimboBoy(ctx, m.x, m.y, scale, common);
         }
       },
     });
   },
+};
+
+export const Girl: Story = {
+  name: '小女孩',
+  args: {
+    character: 'girl',
+    girlHairStyle: 'ponytail',
+    headscarf: 0,
+    hand: 'orb',
+    outlineGlow: 0.25,
+  },
+  render: InteractiveCharacter.render,
 };
 
 export const TeenBoy: Story = {
@@ -398,6 +481,21 @@ export const TeenGirl: Story = {
     hand: 'orb',
     eyeSmile: 1,
     outlineGlow: 0.35,
+  },
+  render: InteractiveCharacter.render,
+};
+
+export const Elder: Story = {
+  name: '长辈 / 父亲',
+  args: {
+    character: 'elder',
+    tired: 0.25,
+    elderHairStyle: 'short',
+    beard: 0.35,
+    coatCollar: 1,
+    cane: 0,
+    hand: 'satchel',
+    outlineGlow: 0.3,
   },
   render: InteractiveCharacter.render,
 };
