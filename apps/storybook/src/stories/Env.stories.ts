@@ -8,6 +8,7 @@ import {
 import { ramp, smooth } from '@limbo-kit/core';
 import type { Meta, StoryObj } from 'storybook-html-rsbuild';
 import { createCanvasPreview } from '../helpers/canvas-stage.js';
+import { resolveLocale } from '../i18n/locale.js';
 
 interface EnvArgs {
   warm: number;
@@ -25,20 +26,68 @@ interface EnvArgs {
 }
 
 const meta: Meta<EnvArgs> = {
-  title: 'Env/Atmosphere & Terrain',
+  title: '环境/大气与地形',
   argTypes: {
-    warm: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    fog: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    shafts: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    rain: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    brightness: { control: { type: 'range', min: 0.3, max: 1.5, step: 0.05 } },
-    trees: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    backlight: { control: { type: 'range', min: 0, max: 1.2, step: 0.05 } },
-    fgSilhouette: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    coolCyan: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    grass: { control: { type: 'range', min: 0, max: 1.6, step: 0.05 } },
-    rimLight: { control: { type: 'range', min: 0, max: 0.6, step: 0.02 } },
-    showRiver: { control: 'boolean' },
+    warm: {
+      name: '暖色调 (warm)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '大气光影' },
+    },
+    fog: {
+      name: '雾气浓度 (fog)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '大气光影' },
+    },
+    shafts: {
+      name: '体积光束 (shafts)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '大气光影' },
+    },
+    rain: {
+      name: '内置细雨 (rain)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '大气光影' },
+    },
+    brightness: {
+      name: '整体亮度 (brightness)',
+      control: { type: 'range', min: 0.3, max: 1.5, step: 0.05 },
+      table: { category: '大气光影' },
+    },
+    trees: {
+      name: '远景树柱 (trees)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '大气光影' },
+    },
+    backlight: {
+      name: '中心逆光 (backlight)',
+      control: { type: 'range', min: 0, max: 1.2, step: 0.05 },
+      table: { category: '大气光影' },
+    },
+    fgSilhouette: {
+      name: '前景剪影 (fgSilhouette)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '大气光影' },
+    },
+    coolCyan: {
+      name: '冷青氛围 (coolCyan)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '大气光影' },
+    },
+    grass: {
+      name: '地面草丛 (grass)',
+      control: { type: 'range', min: 0, max: 1.6, step: 0.05 },
+      table: { category: '地形与水面' },
+    },
+    rimLight: {
+      name: '地平轮廓光 (rimLight)',
+      control: { type: 'range', min: 0, max: 0.6, step: 0.02 },
+      table: { category: '地形与水面' },
+    },
+    showRiver: {
+      name: '显示历史长河 (showRiver)',
+      control: 'boolean',
+      table: { category: '地形与水面' },
+    },
   },
   args: {
     warm: 0.35,
@@ -60,12 +109,14 @@ export default meta;
 type Story = StoryObj<EnvArgs>;
 
 export const AtmosphereAndTerrain: Story = {
-  render: (args) => {
+  name: '大气与地形',
+  render: (args, context) => {
     const dust = createDustField(82, 19, 1920);
     const yAt = (x: number): number =>
       650 - smooth(ramp(x, 700, 1550)) * 55 + Math.sin(x * 0.008) * 6;
     return createCanvasPreview({
       duration: 16,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         drawLimboAtmosphere(ctx, t, {
           warm: args.warm,
@@ -94,6 +145,7 @@ export const AtmosphereAndTerrain: Story = {
 };
 
 export const HistoryRiverAndWarmDawn: Story = {
+  name: '历史长河与暖晨',
   args: {
     warm: 0.88,
     shafts: 0.7,

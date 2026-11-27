@@ -90,9 +90,11 @@ import { drawHangingNoose, drawHangingLantern, drawShadowTendrils } from 'limbo-
 
 ### 4. `limbo-kit/chars`
 
-- `drawLimboBoy(ctx, x, y, s, opts)`
-- `drawLimboGirl(ctx, x, y, s, opts)`（已接入共享防滑步 IK 步态）
-- `drawLimboElder(ctx, x, y, s, opts)`（支持 `tired` 与共享 IK 步态）
+- `drawLimboBoy(ctx, x, y, s, opts)`（小男孩）
+- `drawLimboGirl(ctx, x, y, s, opts)`（小女孩，已接入共享防滑步 IK 步态）
+- `drawLimboTeenBoy(ctx, x, y, s, opts)`（大男孩，支持 `hoodie` 连帽领与 `backpack` 双肩包）
+- `drawLimboTeenGirl(ctx, x, y, s, opts)`（大女孩，支持 `hairStyle: 'long' | 'ponytail'` 与 `scarf` 围巾）
+- `drawLimboElder(ctx, x, y, s, opts)`（长辈/父亲，支持 `tired` 与共享 IK 步态）
 - **通用姿态参数**：`walk`, `run`, `phase`, `slope`, `dir`, `lean`, `sit`, `crouch`, `push`, `jump`, `headBow`, `lookUp`, `breathT`, `armPose`（`'swing' | 'push' | 'crouch' | 'jump' | 'reach' | 'openHands' | 'holdFront' | 'holdLow' | 'holdUp' | 'untie'`）, `armAmount`
 - **表情与轮廓**：`eyeSmile`, `eyeWide`, `eyeBlink`, `eyeDim`, `eyeBeam`, `eyeAngry`, `rimGlow`, `outlineGlow`, `debugAnchors`
 - **可插拔挂件（全角色通用）**：

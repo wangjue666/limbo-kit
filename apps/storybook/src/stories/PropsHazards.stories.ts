@@ -15,6 +15,7 @@ import {
 } from '@limbo-kit/canvas/props';
 import type { Meta, StoryObj } from 'storybook-html-rsbuild';
 import { createCanvasPreview } from '../helpers/canvas-stage.js';
+import { resolveLocale } from '../i18n/locale.js';
 
 interface HazardArgs {
   untieP: number;
@@ -28,16 +29,48 @@ interface HazardArgs {
 }
 
 const meta: Meta<HazardArgs> = {
-  title: 'Props/Hazards',
+  title: '道具/危机与机关',
   argTypes: {
-    untieP: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    trapOpen: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    gateCloseP: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    tendrilGrow: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    tendrilCleanse: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    spikeRise: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    brambleTangle: { control: { type: 'range', min: 0, max: 1, step: 0.02 } },
-    predatoryEyes: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
+    untieP: {
+      name: '解开绞索进度 (untieP)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    trapOpen: {
+      name: '捕兽夹张开度 (trapOpen)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    gateCloseP: {
+      name: '铁闸下落度 (gateCloseP)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    tendrilGrow: {
+      name: '暗影触须生长 (tendrilGrow)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    tendrilCleanse: {
+      name: '触须净化消散 (tendrilCleanse)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    spikeRise: {
+      name: '尖刺路障升起 (spikeRise)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    brambleTangle: {
+      name: '荆棘纠缠度 (brambleTangle)',
+      control: { type: 'range', min: 0, max: 1, step: 0.02 },
+      table: { category: '危机机关参数' },
+    },
+    predatoryEyes: {
+      name: '监视眼敌意度 (predatoryEyes)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '危机机关参数' },
+    },
   },
   args: {
     untieP: 0.25,
@@ -55,9 +88,11 @@ export default meta;
 type Story = StoryObj<HazardArgs>;
 
 export const HazardsGallery: Story = {
-  render: (args) =>
+  name: '危机机关图鉴',
+  render: (args, context) =>
     createCanvasPreview({
       duration: 10,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         drawLimboAtmosphere(ctx, t, { warm: 0.08, fog: 0.9, rain: 0.25, backlight: 0.55 });
         const yAt = (): number => 720;

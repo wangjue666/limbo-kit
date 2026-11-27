@@ -4,16 +4,20 @@ import { drawPorchLantern, drawWishEmber } from '@limbo-kit/canvas/props';
 import { C, lerp, motionProps, ramp, smooth } from '@limbo-kit/core';
 import { createLimboStage } from '@limbo-kit/stage';
 import type { Meta, StoryObj } from 'storybook-html-rsbuild';
+import { PREVIEW_TEXT, resolveLocale } from '../i18n/locale.js';
 
 const meta: Meta = {
-  title: 'Stage/FullStageDemo',
+  title: '舞台/完整舞台演示',
 };
 
 export default meta;
 type Story = StoryObj;
 
 export const MotionHarnessStage: Story = {
-  render: () => {
+  name: 'MotionHarness 五层舞台',
+  render: (_args, context) => {
+    const locale = resolveLocale(context.globals);
+    const i18n = PREVIEW_TEXT[locale];
     const W = 1920;
     const H = 1080;
     const DURATION = 14;
@@ -49,11 +53,6 @@ export const MotionHarnessStage: Story = {
     viewport.append(stageHost);
     wrap.append(viewport);
 
-    const lines = [
-      { show: '不带要求的请求，[1.01]倍的温柔，\n“这已经近于[祈祷]了。”', section: 'prayer' },
-      { show: '放下心魔与强求，\n走向微亮的前路。', section: 'dawn' },
-    ];
-
     const timeline = {
       duration: DURATION,
       endCard: 9.2,
@@ -69,20 +68,10 @@ export const MotionHarnessStage: Story = {
       height: H,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       timeline,
-      lines,
-      source: {
-        tag: '#limbo-kit#',
-        title: 'Monorepo 舞台壳与字幕系统演示',
-        url: 'https://github.com/limbo-kit/stage',
-      },
-      chapterTitles: {
-        prayer: '01 · 不带要求的请求',
-        dawn: '02 · 解开绞索的轻松',
-      },
-      labels: [
-        ['ask', '不带要求的请求', 'em'],
-        ['grace', '允许被说出 · 已是恩德', 'em lg'],
-      ],
+      lines: i18n.stage.lines,
+      source: i18n.stage.source,
+      chapterTitles: i18n.stage.chapterTitles,
+      labels: i18n.stage.labels,
       warmthAt: (t) => lerp(0.15, 0.88, smooth(ramp(t, 2, 8.5))),
       buildArts: (ctx, lbl) => ({
         prayer: (t, run, alpha) => {
@@ -166,7 +155,7 @@ export const MotionHarnessStage: Story = {
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
-    playBtn.textContent = 'Pause';
+    playBtn.textContent = i18n.pause;
     playBtn.style.cssText = `
       padding: 5px 12px;
       border-radius: 6px;
@@ -177,7 +166,7 @@ export const MotionHarnessStage: Story = {
     `;
     playBtn.onclick = () => {
       playing = !playing;
-      playBtn.textContent = playing ? 'Pause' : 'Play';
+      playBtn.textContent = playing ? i18n.pause : i18n.play;
       lastTs = 0;
     };
 
@@ -191,11 +180,11 @@ export const MotionHarnessStage: Story = {
 
     const timeLabel = document.createElement('span');
     timeLabel.style.cssText =
-      'min-width: 82px; text-align: right; font-variant-numeric: tabular-nums;';
+      'min-width: 96px; text-align: right; font-variant-numeric: tabular-nums;';
 
     slider.oninput = () => {
       t = Number(slider.value);
-      timeLabel.textContent = `t = ${t.toFixed(2)}s`;
+      timeLabel.textContent = `${i18n.timePrefix}${t.toFixed(2)}s`;
       void stage.prepareFrame(t);
     };
 
@@ -214,7 +203,7 @@ export const MotionHarnessStage: Story = {
         }
         lastTs = ts;
         slider.value = String(t);
-        timeLabel.textContent = `t = ${t.toFixed(2)}s`;
+        timeLabel.textContent = `${i18n.timePrefix}${t.toFixed(2)}s`;
         void stage.prepareFrame(t);
       }
       requestAnimationFrame(tick);

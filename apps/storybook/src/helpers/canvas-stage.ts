@@ -1,4 +1,5 @@
 import { C } from '@limbo-kit/core';
+import { type Locale, PREVIEW_TEXT } from '../i18n/locale.js';
 
 export interface CanvasPreviewOptions {
   width?: number;
@@ -7,6 +8,7 @@ export interface CanvasPreviewOptions {
   initialTime?: number;
   autoplay?: boolean;
   showControls?: boolean;
+  locale?: Locale;
   draw: (ctx: CanvasRenderingContext2D, t: number, width: number, height: number) => void;
 }
 
@@ -21,8 +23,11 @@ export function createCanvasPreview({
   initialTime = 0,
   autoplay = true,
   showControls = true,
+  locale = 'zh',
   draw,
 }: CanvasPreviewOptions): HTMLElement {
+  const i18n = PREVIEW_TEXT[locale];
+
   const wrap = document.createElement('div');
   wrap.style.cssText = `
     min-height: 100vh;
@@ -78,7 +83,7 @@ export function createCanvasPreview({
     draw(ctx, t, width, height);
     if (showControls) {
       slider.value = String(t % duration);
-      timeLabel.textContent = `t = ${t.toFixed(2)}s`;
+      timeLabel.textContent = `${i18n.timePrefix}${t.toFixed(2)}s`;
     }
   };
 
@@ -97,7 +102,7 @@ export function createCanvasPreview({
     `;
 
     playBtn.type = 'button';
-    playBtn.textContent = playing ? 'Pause' : 'Play';
+    playBtn.textContent = playing ? i18n.pause : i18n.play;
     playBtn.style.cssText = `
       padding: 5px 12px;
       border-radius: 6px;
@@ -108,7 +113,7 @@ export function createCanvasPreview({
     `;
     playBtn.onclick = () => {
       playing = !playing;
-      playBtn.textContent = playing ? 'Pause' : 'Play';
+      playBtn.textContent = playing ? i18n.pause : i18n.play;
       lastTs = 0;
     };
 
@@ -124,6 +129,7 @@ export function createCanvasPreview({
     };
 
     const speedSel = document.createElement('select');
+    speedSel.title = i18n.speedTitle;
     speedSel.style.cssText = `
       background: #0d0f16;
       color: ${C.text};
@@ -143,7 +149,7 @@ export function createCanvasPreview({
     };
 
     timeLabel.style.cssText =
-      'min-width: 82px; text-align: right; font-variant-numeric: tabular-nums;';
+      'min-width: 96px; text-align: right; font-variant-numeric: tabular-nums;';
     bar.append(playBtn, slider, speedSel, timeLabel);
     wrap.append(bar);
   }

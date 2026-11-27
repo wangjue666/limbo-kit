@@ -157,20 +157,84 @@ export function drawHeadAttachment(
 
   switch (spec.type) {
     case 'crown': {
-      ctx.fillStyle = '#12131a';
-      ctx.strokeStyle = amber(0.75);
-      ctx.lineWidth = 1.6;
+      ctx.save();
+      ctx.translate(0, -headR * 0.96);
+      ctx.rotate(-0.08);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      softGlow(ctx, 0, -headR * 0.36, headR * 1.4, 0.28, '246,214,162');
+
+      const bw = headR * 0.68;
+      const tw = headR * 0.84;
+      const sideH = headR * 0.56;
+      const midH = headR * 0.74;
+      const valH = headR * 0.24;
+
+      // Subtle recessed back peaks for depth
+      ctx.fillStyle = '#0f0d09';
+      ctx.strokeStyle = amber(0.42);
+      ctx.lineWidth = 1.05;
+      for (const side of [-1, 1] as const) {
+        ctx.beginPath();
+        ctx.moveTo(side * bw * 0.28, -valH * 0.8);
+        ctx.lineTo(side * bw * 0.62, -sideH * 0.82);
+        ctx.lineTo(side * bw * 0.88, -valH * 0.7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Main 3-peak flared crown silhouette hugging the top of the head
+      const cg = ctx.createLinearGradient(0, -midH, 0, 2);
+      cg.addColorStop(0, '#261e11');
+      cg.addColorStop(1, '#090806');
+      ctx.fillStyle = cg;
+      ctx.strokeStyle = amberB(0.92);
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
-      ctx.moveTo(-headR * 0.9, -4);
-      ctx.lineTo(-headR * 0.7, -headR * 1.55);
-      ctx.lineTo(-2, -headR * 1.15);
-      ctx.lineTo(4, -headR * 1.65);
-      ctx.lineTo(headR * 0.85, -headR * 1.1);
-      ctx.lineTo(headR * 0.95, 5);
-      ctx.lineTo(-headR * 0.8, 4);
+      ctx.moveTo(-bw, 0);
+      ctx.quadraticCurveTo(-bw * 1.08, -sideH * 0.55, -tw, -sideH);
+      ctx.quadraticCurveTo(-tw * 0.52, -valH * 1.08, -bw * 0.34, -valH);
+      ctx.quadraticCurveTo(-bw * 0.16, -midH * 0.68, 0, -midH);
+      ctx.quadraticCurveTo(bw * 0.16, -midH * 0.68, bw * 0.34, -valH);
+      ctx.quadraticCurveTo(tw * 0.52, -valH * 1.08, tw, -sideH);
+      ctx.quadraticCurveTo(bw * 1.08, -sideH * 0.55, bw, 0);
+      ctx.quadraticCurveTo(0, 2.4, -bw, 0);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+
+      // Base band double-trim line
+      ctx.strokeStyle = amber(0.65);
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(-bw * 0.96, -2.6);
+      ctx.quadraticCurveTo(0, -0.4, bw * 0.96, -2.6);
+      ctx.stroke();
+
+      // 3 small jewel accents along the base band
+      ctx.fillStyle = amberB(0.85);
+      for (const jx of [-bw * 0.46, 0, bw * 0.46] as const) {
+        const jy = jx === 0 ? -0.4 : -1.0;
+        ctx.beginPath();
+        ctx.arc(jx, jy, 1.05, 0, TAU);
+        ctx.fill();
+      }
+
+      // 3 glowing pearl finials on the crown tips
+      for (const [fx, fy, fr] of [
+        [-tw, -sideH, 1.2],
+        [0, -midH, 1.45],
+        [tw, -sideH, 1.2],
+      ] as const) {
+        ctx.fillStyle = '#fff5d8';
+        ctx.beginPath();
+        ctx.arc(fx, fy, fr, 0, TAU);
+        ctx.fill();
+      }
+
+      ctx.restore();
       break;
     }
     case 'parasite': {

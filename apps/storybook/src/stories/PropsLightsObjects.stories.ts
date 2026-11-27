@@ -24,18 +24,21 @@ import {
 } from '@limbo-kit/canvas/props';
 import type { Meta, StoryObj } from 'storybook-html-rsbuild';
 import { createCanvasPreview } from '../helpers/canvas-stage.js';
+import { resolveLocale } from '../i18n/locale.js';
 
 const meta: Meta = {
-  title: 'Props/Lights, Objects & FX',
+  title: '道具/光源、器物与特效',
 };
 
 export default meta;
 type Story = StoryObj;
 
 export const LightsAndHope: Story = {
-  render: () =>
+  name: '光源与希望',
+  render: (_args, context) =>
     createCanvasPreview({
       duration: 8,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         drawLimboAtmosphere(ctx, t, { warm: 0.78, fog: 0.85, shafts: 0.55, backlight: 0.88 });
         drawLimboTerrain(ctx, () => 710, t, { bottom: 880, grass: 1.0 });
@@ -50,9 +53,11 @@ export const LightsAndHope: Story = {
 };
 
 export const ObjectsAndMetaphors: Story = {
-  render: () =>
+  name: '器物与隐喻',
+  render: (_args, context) =>
     createCanvasPreview({
       duration: 8,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         drawLimboAtmosphere(ctx, t, { warm: 0.4, fog: 0.82, backlight: 0.72 });
         drawLimboTerrain(ctx, () => 740, t, { bottom: 900, grass: 0.7 });
@@ -80,9 +85,11 @@ export const ObjectsAndMetaphors: Story = {
 };
 
 export const FxShowcase: Story = {
-  render: () =>
+  name: '动态特效',
+  render: (_args, context) =>
     createCanvasPreview({
       duration: 6,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         drawLimboAtmosphere(ctx, t, { warm: 0.6, fog: 0.8, shafts: 0.45, backlight: 0.8 });
         drawCodeRings(ctx, 640, 440, 190, t, 1);

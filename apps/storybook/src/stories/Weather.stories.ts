@@ -14,6 +14,7 @@ import {
 import { motionProps, ramp, smooth } from '@limbo-kit/core';
 import type { Meta, StoryObj } from 'storybook-html-rsbuild';
 import { createCanvasPreview } from '../helpers/canvas-stage.js';
+import { resolveLocale } from '../i18n/locale.js';
 
 interface WeatherArgs {
   rain: number;
@@ -30,19 +31,64 @@ interface WeatherArgs {
 }
 
 const meta: Meta<WeatherArgs> = {
-  title: 'Weather/Limbo Weather',
+  title: '天气/天气系统',
   argTypes: {
-    rain: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    snow: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    blizzard: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    snowCover: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    wind: { control: { type: 'range', min: 0, max: 1.2, step: 0.05 } },
-    windDir: { control: 'select', options: [-1, 1] },
-    lightning: { control: 'boolean' },
-    lightningInterval: { control: { type: 'range', min: 1.5, max: 8, step: 0.5 } },
-    earthquake: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    groundCracks: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
-    warm: { control: { type: 'range', min: 0, max: 1, step: 0.05 } },
+    rain: {
+      name: '降雨强度 (rain)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '雨雪降水' },
+    },
+    snow: {
+      name: '降雪强度 (snow)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '雨雪降水' },
+    },
+    blizzard: {
+      name: '暴风雪程度 (blizzard)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '雨雪降水' },
+    },
+    snowCover: {
+      name: '地面积雪轮廓 (snowCover)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '雨雪降水' },
+    },
+    wind: {
+      name: '风力强度 (wind)',
+      control: { type: 'range', min: 0, max: 1.2, step: 0.05 },
+      table: { category: '刮风与闪电' },
+    },
+    windDir: {
+      name: '风向 (windDir)',
+      control: { type: 'select', labels: { '-1': '向左吹 (-1)', '1': '向右吹 (1)' } },
+      options: [-1, 1],
+      table: { category: '刮风与闪电' },
+    },
+    lightning: {
+      name: '开启闪电 (lightning)',
+      control: 'boolean',
+      table: { category: '刮风与闪电' },
+    },
+    lightningInterval: {
+      name: '闪电间隔秒数 (interval)',
+      control: { type: 'range', min: 1.5, max: 8, step: 0.5 },
+      table: { category: '刮风与闪电' },
+    },
+    earthquake: {
+      name: '地震烈度 (earthquake)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '地震特效' },
+    },
+    groundCracks: {
+      name: '地面裂隙 (groundCracks)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '地震特效' },
+    },
+    warm: {
+      name: '环境暖度 (warm)',
+      control: { type: 'range', min: 0, max: 1, step: 0.05 },
+      table: { category: '大气光影' },
+    },
   },
   args: {
     rain: 0.65,
@@ -63,13 +109,15 @@ export default meta;
 type Story = StoryObj<WeatherArgs>;
 
 export const AllWeatherPlayground: Story = {
-  render: (args) => {
+  name: '全天气混合联调',
+  render: (args, context) => {
     const yAt = (x: number): number =>
       680 - smooth(ramp(x, 650, 1450)) * 48 + Math.sin(x * 0.008) * 5;
     const scale = 1.65;
 
     return createCanvasPreview({
       duration: 14,
+      locale: resolveLocale(context.globals),
       draw: (ctx, t) => {
         const effWind = args.wind * args.windDir;
 
@@ -129,6 +177,7 @@ export const AllWeatherPlayground: Story = {
 };
 
 export const RainAndThunderstorm: Story = {
+  name: '暴雨与雷电',
   args: {
     rain: 0.9,
     snow: 0,
@@ -146,6 +195,7 @@ export const RainAndThunderstorm: Story = {
 };
 
 export const SnowAndBlizzard: Story = {
+  name: '大雪与暴风雪',
   args: {
     rain: 0,
     snow: 0.95,
@@ -162,6 +212,7 @@ export const SnowAndBlizzard: Story = {
 };
 
 export const GaleWind: Story = {
+  name: '强风与落叶',
   args: {
     rain: 0,
     snow: 0,
@@ -178,6 +229,7 @@ export const GaleWind: Story = {
 };
 
 export const EarthquakeTremor: Story = {
+  name: '地震与裂隙',
   args: {
     rain: 0,
     snow: 0,
